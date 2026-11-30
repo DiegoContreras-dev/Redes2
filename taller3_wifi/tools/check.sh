@@ -30,6 +30,12 @@ open('/tmp/_s4.js','w').write('\n'.join(re.findall(r'<script>(.*?)</script>',s,r
   node --check /tmp/_s4.js && echo OK || bad "JS de index.html"
 else echo "node no disponible: omitido"; fi
 
+step "Contrato firmware / backend / dashboard"
+python3 -I tools/contract.py || fail=1
+
+step "Dashboards con datos simulados"
+node tools/dashboard.test.js || fail=1
+
 step "Compilacion PlatformIO"
 pio run -e servicio2 -e servicio3 -e servicio4 2>&1 | tail -6
 [ "${PIPESTATUS[0]}" = 0 ] || bad "compilacion"
