@@ -8,5 +8,8 @@
 - GET alarm no permitido: HTTP 405.
 - web.config XML valido y clave de dispositivo coincide con firmware.
 - Copias .ino y .cpp identicas.
+- Firmware de servicio2, servicio3 y servicio4 compilado con PlatformIO (SUCCESS).
 
-No validado: firmware compilado, ejecucion real en IIS, login y comandos autenticados en navegador, compatibilidad de LCD, polaridad del rele y consumo electrico. La prueba de HTTP se realizo con un contexto de prueba de ASP.NET, no con un sitio IIS publicado.
+- api.ashx compila sin errores contra los ensamblados de referencia de .NET Framework 4.8 (tools/check.sh).
+
+No validado: ejecucion del limite de intentos de login (429), ejecucion real en IIS, login y comandos autenticados en navegador, compatibilidad de LCD, polaridad del rele y consumo electrico. La prueba de HTTP se realizo con un contexto de prueba de ASP.NET, no con un sitio IIS publicado.

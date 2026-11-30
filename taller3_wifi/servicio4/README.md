@@ -43,7 +43,7 @@ POST api.ashx?op=alarm: activa true/false, requiere sesion y token CSRF.
 POST api.ashx?op=logout: requiere sesion y token.
 
 ## Limites y pruebas
-El estado se guarda en memoria: al reiniciar o reciclar IIS se borran lecturas y orden (reposo OFF). Sesion de administrador vence tras 20 minutos de inactividad. No hay historico persistente. La muestra se considera antigua despues de 90 segundos. Lectura de gas relativa, no ppm. HTTP transmite credenciales sin cifrar: usar solo la LAN del taller; HTTPS es necesario para redes no confiables. No hay bloqueo de intentos de login.
+El estado se guarda en memoria: al reiniciar o reciclar IIS se borran lecturas y orden (reposo OFF). Sesion de administrador vence tras 20 minutos de inactividad. No hay historico persistente. La muestra se considera antigua despues de 90 segundos. Lectura de gas relativa, no ppm. HTTP transmite credenciales sin cifrar: usar solo la LAN del taller; HTTPS es necesario para redes no confiables. Login limitado a 5 fallos por IP (bloqueo de 60 s, respuesta 429); el contador vive en memoria.
 
 Verificar: visitante ve lecturas pero POST de alarma sin sesion devuelve 401; credenciales incorrectas fallan; ON/OFF con sesion funcionan; POST con clave de dispositivo erronea devuelve 403; desconectar WiFi y comprobar reposo fisico segun polaridad correcta. Probar tambien reset y perdida de alimentacion.
 

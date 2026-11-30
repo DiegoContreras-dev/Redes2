@@ -13,6 +13,13 @@ public class Api : IHttpHandler, IRequiresSessionState {
  static readonly object Gate = new object();
  static Dictionary<string,object> readings;
  static DateTime received = DateTime.MinValue, alarmUntil = DateTime.MinValue;
+ // Limite de intentos de login: 5 fallos por IP bloquean 60 segundos.
+ static readonly Dictionary<string,int> failCount = new Dictionary<string,int>();
+ static readonly Dictionary<string,DateTime> lockedUntil = new Dictionary<string,DateTime>();
+ static bool Same(string a, string b) {
+  if(a==null||b==null||a.Length!=b.Length) return false;
+  int d=0; for(int i=0;i<a.Length;i++) d|=a[i]^b[i]; return d==0;
+ }
  public bool IsReusable { get { return false; } }
  JavaScriptSerializer json = new JavaScriptSerializer();
  void Reply(HttpContext c, int code, object value) {
@@ -53,9 +60,22 @@ public class Api : IHttpHandler, IRequiresSessionState {
     if(String.IsNullOrEmpty(expected)||expected=="CAMBIAR-CLAVE-ADMIN") {
      Reply(c,503,new {error="Configura AdminPassword en web.config."}); return;
     }
-    if(user!=ConfigurationManager.AppSettings["AdminUser"]||pass!=expected) {
-     Reply(c,401,new {error="Usuario o clave incorrectos."}); return;
+    string ip=c.Request.UserHostAddress??"?";
+    lock(Gate) {
+     DateTime until;
+     if(lockedUntil.TryGetValue(ip,out until)&&until>DateTime.UtcNow) {
+      Reply(c,429,new {error="Demasiados intentos. Espera un minuto."}); return;
+     }
+     bool ok=Same(user,ConfigurationManager.AppSettings["AdminUser"])&Same(pass,expected);
+     if(!ok) {
+      int n; failCount.TryGetValue(ip,out n); n++;
+      if(n>=5) {lockedUntil[ip]=DateTime.UtcNow.AddSeconds(60);n=0;}
+      failCount[ip]=n;
+      Reply(c,401,new {error="Usuario o clave incorrectos."}); return;
+     }
+     failCount.Remove(ip);
     }
+    c.Session.Clear();
     c.Session["admin"]="yes";
     c.Session["csrf"]=Guid.NewGuid().ToString("N");
     Reply(c,200,new {csrf=c.Session["csrf"]});return;
