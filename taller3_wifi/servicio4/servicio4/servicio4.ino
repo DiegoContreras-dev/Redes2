@@ -16,6 +16,8 @@ constexpr int SDA_PIN=21, SCL_PIN=22;
 // Cambiar a false si el modulo realmente se activa con LOW.
 // Probar sin carga primero: la polaridad aun no esta confirmada.
 constexpr bool RELAY_ACTIVE_HIGH=true;
+// Intervalo de envio de lecturas al servidor. El enunciado pide 30000 (30 s); se usa 5 s para pruebas agiles.
+constexpr unsigned long POST_INTERVAL_MS=5000;
 DHT dht(DHT_PIN,DHT22);
 hd44780_I2Cexp lcd;
 bool lcdOk=false,relayRequested=false,haveSample=false;
@@ -91,7 +93,7 @@ void loop() {
  // Recalcular despues de llamadas HTTP para que el tiempo de espera no quede obsoleto.
  now=millis();
  if(alarmContactValid&&now-lastContact>=5000){setRelay(false);alarmContactValid=false;}
- if(connected&&haveSample&&(!posted||now-lastPost>=30000)){
+ if(connected&&haveSample&&(!posted||now-lastPost>=POST_INTERVAL_MS)){
   lastPost=now;posted=true;postReadings();
  }
 }

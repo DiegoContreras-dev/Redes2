@@ -24,7 +24,7 @@ flowchart LR
     AP4[AP externo] --- E4[ESP32 STA]
     AP4 --- IIS[PC IIS :8084]
     AP4 --- C4[Dashboard / operador]
-    E4 -- POST telemetry cada 30 s --> IIS
+    E4 -- POST telemetry cada 5 s --> IIS
     E4 -- GET command cada 1 s --> IIS
     C4 -- GET data / POST alarm --> IIS
   end
@@ -46,7 +46,7 @@ Con un 7805 la disipacion seria (8-5) V x 0.5 A = 1.5 W: requiere disipador; un 
 
 ## 5. Software
 - S2/S3: WebServer en la ESP32; pagina HTML con fetch a /datos (JSON) cada 2 s; LCD con ultimos valores. S3 reconecta solo y sigue leyendo sensores sin AP.
-- S4 firmware: STA, POST /api.ashx?op=telemetry cada 30 s con cabecera X-Device-Key, GET op=command cada 1 s, rele OFF si no hay respuesta valida en 5 s o se pierde WiFi.
+- S4 firmware: STA, POST /api.ashx?op=telemetry cada 5 s (POST_INTERVAL_MS; el enunciado pide 30 s) con cabecera X-Device-Key, GET op=command cada 1 s, rele OFF si no hay respuesta valida en 5 s o se pierde WiFi.
 - S4 backend (ASP.NET 4.8, api.ashx): estado en memoria, sesion de administrador, token CSRF, limite de 5 intentos de login por IP (bloqueo 60 s), alarma con vigencia de 60 s y solo si hay mediciones de menos de 90 s.
 
 ### Metodos HTTP

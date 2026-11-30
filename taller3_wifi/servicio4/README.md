@@ -28,7 +28,7 @@ El programa usa inicialmente RELE ACTIVO EN HIGH, porque se observo sonido con a
 3. Editar SERVER_URL a http://IP_DEL_PC:8084. No localhost ni IP del AP. La clave DEVICE_KEY ya coincide con web.config entregado.
 4. Confirmar GAS_PIN=35 y RELAY_ACTIVE_HIGH. El programa usa el DHT22 ya probado. No cambiar a DHT11 salvo que se cambie el sensor real.
 5. Subir, monitor serial 115200. Primero conectar con la carga de la alarma desconectada.
-6. Debe aparecer POST lecturas: HTTP 200. Hay un primer envio al disponer de datos, despues cada 30 segundos. Errores -1 suelen indicar servidor no alcanzable; 403 indica clave de dispositivo distinta; 404 indica ruta de sitio equivocada.
+6. Debe aparecer POST lecturas: HTTP 200. Hay un primer envio al disponer de datos, despues cada 5 segundos (POST_INTERVAL_MS en el sketch; el enunciado pide 30 s, poner 30000 para la entrega si se exige). Errores -1 suelen indicar servidor no alcanzable; 403 indica clave de dispositivo distinta; 404 indica ruta de sitio equivocada.
 
 ## 3. Celular y operador
 Conectar al mismo AP. Abrir http://IP_DEL_PC:8084 (el sitio se aloja en IIS, no en la ESP32). Los valores publicos se actualizan al llegar cada muestra. El panel refresca su consulta cada 2 segundos.

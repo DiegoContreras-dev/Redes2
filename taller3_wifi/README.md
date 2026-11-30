@@ -6,7 +6,7 @@ Se usa taller3_wifi para distinguir este trabajo del taller3 existente de Blueto
 1. Access point externo y sitios web IIS.
 2. ESP32 como access point y servidor web, sensores y LCD I2C.
 3. ESP32 como servidor web conectado a un access point externo.
-4. IIS publica mediciones del ESP32 cada 30 segundos, con alarma remota y acceso privilegiado.
+4. IIS publica mediciones del ESP32 periodicamente (el enunciado pide 30 s; el firmware usa POST_INTERVAL_MS, hoy 5 s), con alarma remota y acceso privilegiado.
 
 ## Servicio 1
 El archivo servicio1/web/index.html permite probar IIS desde otros equipos de la red.
