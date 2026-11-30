@@ -14,3 +14,8 @@ Configurar un sitio IIS con esta carpeta como ruta física, HTTP, dirección IP 
 Desde otro equipo conectado al mismo AP: http://IP_DEL_PC:8081
 Para sitios adicionales, crear otras carpetas y usar puertos diferentes, por ejemplo 8082.
 El sitio es una prueba estática; no implementa todavía los servicios con sensores.
+
+## Contenido
+- servicio2/, servicio3/, servicio4/: sketches Arduino y README de cada servicio. Copias PlatformIO en src/.
+- docs/INFORME.md: borrador del informe (diagramas, alimentacion, pruebas pendientes).
+- Compilar: pio run -e servicio2 -e servicio3 -e servicio4

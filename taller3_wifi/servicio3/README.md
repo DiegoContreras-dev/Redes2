@@ -13,3 +13,5 @@ Cargar por USB, abrir monitor a 115200 y reiniciar. Al conectar se imprime la IP
 El programa no crea una red WiFi propia. Si no hay AP, sigue leyendo sensores y actualizando el LCD mientras reintenta la conexion.
 
 Lecturas y pagina se actualizan aproximadamente cada 2 segundos. No probado en hardware desde este entorno.
+
+Nota: el enunciado indica que el AP del laboratorio publica hoy RedesII / RedesdII2026. El codigo usa la red objetivo TallerRedesII / TallerII2026. Si el AP no fue reconfigurado, cambiar SSID y PASSWORD en el codigo.
