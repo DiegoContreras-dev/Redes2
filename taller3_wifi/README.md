@@ -12,7 +12,8 @@ Se usa taller3_wifi para distinguir este trabajo del taller3 existente de Blueto
 El archivo servicio1/web/index.html permite probar IIS desde otros equipos de la red.
 Configurar un sitio IIS con esta carpeta como ruta física, HTTP, dirección IP no asignada y puerto 8081, sin nombre de host.
 Desde otro equipo conectado al mismo AP: http://IP_DEL_PC:8081
-Para sitios adicionales, crear otras carpetas y usar puertos diferentes, por ejemplo 8082.
+Segundo sitio: servicio1/web2 en el puerto 8082 (http://IP_DEL_PC:8082). Para mas sitios, crear otras carpetas y usar puertos distintos.
+La red del AP debe publicarse como TallerRedesII, clave TallerII2026 (el AP actual publica RedesII / RedesdII2026; cambiarlo en 10.0.0.1, usuario admin).
 El sitio es una prueba estática; no implementa todavía los servicios con sensores.
 
 ## Contenido
