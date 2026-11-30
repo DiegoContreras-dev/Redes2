@@ -16,6 +16,8 @@ function run(name,script,responses){
  t(r.els.temperatura.textContent==24.5,'S4 temperatura'); t(r.els.gas.textContent==700,'S4 gas');
  t(/sobre el umbral/.test(r.els.gasnotice.textContent),'S4 aviso de gas>600');
  t(/recientes/.test(r.els.connection.textContent),'S4 estado conectado');
+ t(/<polyline points="[\d. ,]+"\/>/.test(r.els['spark-temperatura'].innerHTML),'S4 grafico de temperatura');
+ t(/<line /.test(r.els['spark-gas'].innerHTML),'S4 linea de umbral de gas');
  r=await run('s4',s4,u=>({status:200,body:{datos:null,ultima:null,conectado:false,alarmaSolicitada:false,segundosRestantes:0}}));
  t(r.els.temperatura.textContent==='Sin lectura','S4 sin datos'); t(r.els.on.disabled===true,'S4 boton ON deshabilitado sin datos');
  r=await run('s4',s4,u=>{throw new Error('red')});
