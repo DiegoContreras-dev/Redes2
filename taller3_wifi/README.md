@@ -20,3 +20,9 @@ El sitio es una prueba estática; no implementa todavía los servicios con senso
 - servicio2/, servicio3/, servicio4/: sketches Arduino y README de cada servicio. Copias PlatformIO en src/.
 - docs/INFORME.md: borrador del informe (diagramas, alimentacion, pruebas pendientes).
 - Compilar: pio run -e servicio2 -e servicio3 -e servicio4
+
+## Probar sin Windows
+IIS (Windows) es lo que exige el enunciado. Para probar la ESP32 y el dashboard desde Linux:
+  ADMIN_PASSWORD=clave python3 tools/dev_server.py        # sirve http://IP_DEL_PC:8084
+  python3 tools/api_test.py http://localhost:8084 clave    # 21 escenarios de la API
+La misma prueba api_test.py se puede apuntar al IIS real. El servidor de desarrollo no reemplaza a IIS en la entrega.
