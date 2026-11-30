@@ -46,7 +46,7 @@ void sampleSensors() {
 }
 String api(const char *op) {return String(SERVER_URL)+"/api.ashx?op="+op;}
 void postReadings() {
- HTTPClient http;http.setConnectTimeout(1000);http.setTimeout(1000);
+ HTTPClient http;http.setConnectTimeout(700);http.setTimeout(900);
  if(!http.begin(api("telemetry")))return;
  http.addHeader("Content-Type","application/json");http.addHeader("X-Device-Key",DEVICE_KEY);
  String t=isnan(temperature)?"null":String(temperature,1);
@@ -56,7 +56,7 @@ void postReadings() {
  if(code>0&&code!=200)Serial.println(http.getString());http.end();
 }
 void pollCommand() {
- HTTPClient http;http.setConnectTimeout(1000);http.setTimeout(1000);
+ HTTPClient http;http.setConnectTimeout(700);http.setTimeout(900);
  if(!http.begin(api("command")))return;
  http.addHeader("X-Device-Key",DEVICE_KEY);
  int code=http.GET();
@@ -90,8 +90,8 @@ void loop() {
  if(connected&&now-lastPoll>=1000){lastPoll=now;pollCommand();}
  // Recalcular despues de llamadas HTTP para que el tiempo de espera no quede obsoleto.
  now=millis();
+ if(alarmContactValid&&now-lastContact>=5000){setRelay(false);alarmContactValid=false;}
  if(connected&&haveSample&&(!posted||now-lastPost>=30000)){
   lastPost=now;posted=true;postReadings();
  }
- if(alarmContactValid&&millis()-lastContact>=5000){setRelay(false);alarmContactValid=false;}
 }
