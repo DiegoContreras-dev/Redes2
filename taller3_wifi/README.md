@@ -18,6 +18,7 @@ El sitio es una prueba estática; no implementa todavía los servicios con senso
 
 ## Contenido
 - servicio2/, servicio3/, servicio4/: sketches Arduino y README de cada servicio. Copias PlatformIO en src/.
+- docs/FUNCIONAMIENTO.md: como funcionan la ESP32, IIS y la API, mapa de carpetas y cambios para la entrega.
 - docs/INFORME.md: borrador del informe (diagramas, alimentacion, pruebas pendientes).
 - Compilar: pio run -e servicio2 -e servicio3 -e servicio4
 
