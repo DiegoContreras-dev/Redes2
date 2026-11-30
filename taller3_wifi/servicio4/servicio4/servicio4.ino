@@ -10,14 +10,20 @@ const char *SSID = "TallerRedesII";
 const char *PASSWORD = "TallerII2026";
 // CAMBIAR por IP del PC IIS, no la IP del AP ni de la ESP32.
 const char *SERVER_URL = "http://10.0.0.105:8084";
+// ===== CONFIGURACION RAPIDA =====
+// Cada cuanto se envian lecturas al servidor, en milisegundos.
+// 5000 = 5 s (pruebas). El enunciado pide 30 s: poner 30000 para la entrega.
+// Tambien se puede fijar sin editar el codigo con build_flags = -DPOST_INTERVAL_MS=30000 en platformio.ini.
+#ifndef POST_INTERVAL_MS
+#define POST_INTERVAL_MS 5000UL
+#endif
+// =================================
 const char *DEVICE_KEY = "9f2aeecdbffff4775bff9d65428954575b7ceb2ded014d5b";
 constexpr int DHT_PIN=4, LDR_PIN=34, GAS_PIN=35, RELAY_PIN=25;
 constexpr int SDA_PIN=21, SCL_PIN=22;
 // Cambiar a false si el modulo realmente se activa con LOW.
 // Probar sin carga primero: la polaridad aun no esta confirmada.
 constexpr bool RELAY_ACTIVE_HIGH=true;
-// Intervalo de envio de lecturas al servidor. El enunciado pide 30000 (30 s); se usa 5 s para pruebas agiles.
-constexpr unsigned long POST_INTERVAL_MS=5000;
 DHT dht(DHT_PIN,DHT22);
 hd44780_I2Cexp lcd;
 bool lcdOk=false,relayRequested=false,haveSample=false;
