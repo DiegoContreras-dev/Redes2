@@ -17,6 +17,7 @@ La red del AP debe publicarse como TallerRedesII, clave TallerII2026 (el AP actu
 El sitio es una prueba estática; no implementa todavía los servicios con sensores.
 
 ## Contenido
+- COMO_EJECUTAR.md: comandos para compilar, cargar y probar en Linux y Windows.
 - servicio2/, servicio3/, servicio4/: sketches Arduino y README de cada servicio. Copias PlatformIO en src/.
 - docs/FUNCIONAMIENTO.md: como funcionan la ESP32, IIS y la API, mapa de carpetas y cambios para la entrega.
 - docs/INFORME.md: borrador del informe (diagramas, alimentacion, pruebas pendientes).
