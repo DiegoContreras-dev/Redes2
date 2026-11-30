@@ -7,6 +7,7 @@ step() { printf '\n== %s\n' "$1"; }
 bad()  { echo "FALLA: $1"; fail=1; }
 
 step "Copias .ino y .cpp identicas"
+cmp -s src/prueba_rele/main.cpp servicio4/prueba_rele/prueba_rele.ino && echo "prueba_rele OK" || bad "prueba_rele: .ino y main.cpp difieren"
 for n in 2 3 4; do
   [ -f servicio$n/servicio$n/servicio$n.ino ] || { bad "falta servicio$n/servicio$n/servicio$n.ino"; continue; }
   cmp -s src/servicio$n/main.cpp servicio$n/servicio$n/servicio$n.ino && echo "servicio$n OK" || bad "servicio$n: .ino y main.cpp difieren"
@@ -44,7 +45,7 @@ if command -v dotnet >/dev/null; then
 else echo "dotnet no disponible: omitido"; fi
 
 step "Compilacion PlatformIO"
-pio run -e servicio2 -e servicio3 -e servicio4 2>&1 | tail -6
+pio run -e servicio2 -e servicio3 -e servicio4 -e prueba_rele 2>&1 | tail -6
 [ "${PIPESTATUS[0]}" = 0 ] || bad "compilacion"
 
 echo; [ $fail = 0 ] && echo "TODO OK" || echo "HAY FALLAS"

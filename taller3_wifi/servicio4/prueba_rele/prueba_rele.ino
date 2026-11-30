@@ -1,8 +1,8 @@
 #include <Arduino.h>
 
 constexpr uint8_t RELAY_PIN = 25;
-// Suposicion inicial: modulo activo en LOW. Verificar con la carga desconectada.
-bool activeLow = true;
+// Misma polaridad inicial que servicio4 (activo HIGH). Verificar con la carga desconectada.
+bool activeLow = false;
 bool testing = false;
 unsigned long testStarted = 0;
 String command;
@@ -21,11 +21,11 @@ void stopTest() {
 void setup() {
   // Precargar el nivel antes de habilitar la salida reduce transitorios
   // del programa; no garantiza el nivel durante reset/arranque del chip.
-  digitalWrite(RELAY_PIN, HIGH);
+  digitalWrite(RELAY_PIN, activeLow ? HIGH : LOW);
   pinMode(RELAY_PIN, OUTPUT);
   relay(false);
   Serial.begin(115200);
-  Serial.println("Prueba de rele en GPIO 25. Polaridad inicial: activa LOW.");
+  Serial.println("Prueba de rele en GPIO 25. Polaridad inicial: activa HIGH (igual que servicio4).");
   Serial.println("Probar primero SIN alarma conectada a COM/NO/NC.");
   Serial.println("Comandos (con salto de linea):");
   Serial.println("ON: prueba de 3 segundos. OFF: terminar prueba.");
