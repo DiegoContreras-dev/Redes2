@@ -1,10 +1,10 @@
 # Servicio 4: monitoreo en IIS y alarma remota
 
-Estado: propuesta para revisar antes de implementar.
+Estado: implementado (ver servicio4/README.md). Este documento conserva el diseno original; lo no probado en equipo real esta en servicio4_validacion.md.
 
 | Modulo | Responsabilidad | Depende de |
 |---|---|---|
-| adquisicion | ESP32 lee DHT22 y LDR del servicio 3, agrega gas en GPIO 35 y envia mediciones por HTTP POST cada 30 segundos | API de telemetria |
+| adquisicion | ESP32 lee DHT22 y LDR (igual que servicio 3), agrega gas en GPIO 35 y envia mediciones por HTTP POST cada 30 segundos | API de telemetria |
 | api-telemetria | IIS recibe, valida y publica las ultimas mediciones mediante HTTP GET | ASP.NET 4.x en IIS |
 | control-alarma | Operador autenticado activa/desactiva alarma; ESP32 consulta la orden y acciona el dispositivo sonoro | API de telemetria, rele en GPIO 25 |
 | panel | Consulta publica de datos y acceso separado de operador para los comandos POST | API de telemetria, control de alarma |

@@ -1,10 +1,11 @@
 # Servicio 4 - IIS, ESP32 y rele
 
 ## Archivos
+Documentos de diseno, especificacion y validacion: ../docs/ (servicio4_*.md).
 - `servicio4/servicio4.ino`: abrir en Arduino IDE.
 - `iis/`: copiar COMPLETA al PC servidor (index.html, api.ashx y web.config).
 - `prueba_rele/prueba_rele.ino`: prueba independiente de polaridad.
-- `../../src/servicio4/main.cpp`: copia para PlatformIO, entorno servicio4.
+- `../src/servicio4/main.cpp`: copia para PlatformIO, entorno servicio4.
 
 ## Conexiones
 Se conservan DHT22 DATA=GPIO4, LDR AO=GPIO34, MQ AO=GPIO35, LCD SDA=21/SCL=22. Rele IN=GPIO25. La bornera COM/NO/NC no va al GPIO. Mantener divisor de tension del MQ (equivalente 10k/20k) y niveles I2C compatibles con 3.3V.

@@ -66,7 +66,7 @@ Con un 7805 la disipacion seria (8-5) V x 0.5 A = 1.5 W: requiere disipador; un 
 | Backend en IIS publicado, login y alarma desde navegador | [PENDIENTE] |
 | S2 y S3 en hardware, capturas del sitio | [PENDIENTE] |
 | Rele: polaridad y NO/NC | [PENDIENTE] |
-| Sensor MQ-5 (lectura 0 el 3-nov, calentar antes de medir) | [PENDIENTE] |
+| Sensor MQ-5 (en el taller BLE marcaba 0; calentar antes de medir) | [PENDIENTE] |
 | Consumo y autonomia con bateria | [PENDIENTE] |
 
 ## 7. Limitaciones
