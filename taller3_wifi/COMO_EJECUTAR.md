@@ -72,17 +72,17 @@ No reemplaza a IIS; replica la misma API para probar la ESP32 y el dashboard.
 
 Linux:
 ```
-ADMIN_PASSWORD=MiClave python3 tools/dev_server.py
+ADMIN_PASSWORD=taller2026 python3 tools/dev_server.py
 ```
 
 Windows (PowerShell):
 ```
-$env:ADMIN_PASSWORD="MiClave"; python tools\dev_server.py
+$env:ADMIN_PASSWORD="taller2026"; python tools\dev_server.py
 ```
 
 Windows (cmd):
 ```
-set ADMIN_PASSWORD=MiClave
+set ADMIN_PASSWORD=taller2026
 python tools\dev_server.py
 ```
 
