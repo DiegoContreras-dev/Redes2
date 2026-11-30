@@ -36,6 +36,13 @@ python3 -I tools/contract.py || fail=1
 step "Dashboards con datos simulados"
 node tools/dashboard.test.js || fail=1
 
+step "Backend C# (api.ashx) compila contra .NET Framework 4.8"
+if command -v dotnet >/dev/null; then
+  sed '1,2d' servicio4/iis/api.ashx > tools/apicheck/Api.cs
+  dotnet build tools/apicheck -nologo -v q 2>&1 | tail -4
+  [ "${PIPESTATUS[0]}" = 0 ] || bad "compilacion de api.ashx"
+else echo "dotnet no disponible: omitido"; fi
+
 step "Compilacion PlatformIO"
 pio run -e servicio2 -e servicio3 -e servicio4 2>&1 | tail -6
 [ "${PIPESTATUS[0]}" = 0 ] || bad "compilacion"
