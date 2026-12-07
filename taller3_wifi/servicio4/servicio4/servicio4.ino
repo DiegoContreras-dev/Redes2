@@ -6,10 +6,10 @@
 #include <hd44780.h>
 #include <hd44780ioClass/hd44780_I2Cexp.h>
 
-const char *SSID = "TallerRedesII";
-const char *PASSWORD = "TallerII2026";
+const char *SSID = "RedesII";
+const char *PASSWORD = "RedesII2026";
 // CAMBIAR por IP del PC IIS, no la IP del AP ni de la ESP32.
-const char *SERVER_URL = "http://10.0.0.105:8084";
+const char *SERVER_URL = "http://10.0.0.33:8084";
 // ===== CONFIGURACION RAPIDA =====
 // Cada cuanto se envian lecturas al servidor, en milisegundos.
 // 5000 = 5 s (pruebas). El enunciado pide 30 s: poner 30000 para la entrega.
@@ -32,10 +32,31 @@ int light=0,gas=0;
 unsigned long lastSample=0,lastPost=0,lastPoll=0,lastContact=0,lastRetry=0;
 bool posted=false,wasConnected=false,alarmContactValid=false;
 
-void setRelay(bool on) {
- digitalWrite(RELAY_PIN,on?(RELAY_ACTIVE_HIGH?HIGH:LOW):(RELAY_ACTIVE_HIGH?LOW:HIGH));
+// Umbrales de la alarma automatica (editar aqui).
+constexpr float TEMP_MAX=30.0;  // grados C
+constexpr float HUM_MAX=70.0;   // %
+constexpr int GAS_MAX=60;       // 0 a 1023
+constexpr int LUZ_MAX=200;      // 0 a 1023; el valor SUBE al oscurecer
+bool manualOn=false,autoOn=false;
+// Suena si la pide el operador (manual) o si un sensor pasa su umbral (automatica).
+void applyAlarm() {
+ bool on=manualOn||autoOn;
+ // Buzzer en GPIO25: tono de 2 kHz al activar, pin en LOW al apagar.
+ if(on&&!relayRequested) tone(RELAY_PIN,2000);
+ if(!on&&relayRequested){noTone(RELAY_PIN);pinMode(RELAY_PIN,OUTPUT);digitalWrite(RELAY_PIN,LOW);}
  if(on!=relayRequested) Serial.println(on?"Orden rele: ON":"Orden rele: OFF");
  relayRequested=on;
+}
+void setRelay(bool on) {manualOn=on;applyAlarm();}
+void checkThresholds() {
+ String causa="";
+ if(temperature>TEMP_MAX)causa+=" temperatura";
+ if(humidity>HUM_MAX)causa+=" humedad";
+ if(gas>GAS_MAX)causa+=" gas";
+ if(light>LUZ_MAX)causa+=" luz";
+ bool now=causa.length()>0;
+ if(now!=autoOn)Serial.println(now?"ALARMA AUTOMATICA:"+causa:String("Alarma automatica: normal"));
+ autoOn=now;applyAlarm();
 }
 void line(int row,String s) {
  lcd.setCursor(0,row);s=s.substring(0,16);while(s.length()<16)s+=' ';lcd.print(s);
@@ -94,7 +115,7 @@ void loop() {
  if(connected&&!wasConnected){Serial.print("ESP32 conectada: ");Serial.println(WiFi.localIP());posted=false;}
  wasConnected=connected;
  if(!connected&&now-lastRetry>=10000){lastRetry=now;WiFi.reconnect();}
- if(now-lastSample>=2000){lastSample=now;sampleSensors();}
+ if(now-lastSample>=2000){lastSample=now;sampleSensors();checkThresholds();}
  if(connected&&now-lastPoll>=1000){lastPoll=now;pollCommand();}
  // Recalcular despues de llamadas HTTP para que el tiempo de espera no quede obsoleto.
  now=millis();

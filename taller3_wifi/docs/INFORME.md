@@ -3,6 +3,17 @@
 Redes de Computadores II. Entrega del informe: viernes 4 de diciembre. Presentacion: lunes 7 de diciembre (15 min, todos participan).
 Completar con integrantes, capturas y mediciones reales marcadas como [PENDIENTE].
 
+## Leer antes de redactar: cambios del 7 de diciembre
+El resto de este borrador y los otros documentos son anteriores. Donde se contradigan con esta nota, vale la nota.
+
+- El Servicio 4 quedo funcionando con el firmware de `src/servicio4/main.cpp`.
+- Red usada: AP `RedesII` / `RedesII2026` (10.0.0.1, sin internet), notebook con el servidor 10.0.0.33:8084, ESP32 10.0.0.34.
+- El servidor fue `tools/dev_server.py` en Linux (`tools/servidor-alarma.sh`), no IIS.
+- La alarma es un buzzer en GPIO25 activado con `tone()` a 2 kHz, no un rele.
+- Ademas de la alarma manual hay una automatica: temperatura > 30 C, humedad > 70 %, gas > 60 o luz > 200 (falta confirmar que el valor de luz suba al oscurecer).
+- Las lecturas se envian cada 5 s; el enunciado pide 30 s.
+- Los servicios 1 a 3 no se probaron ese dia.
+
 ## 1. Objetivo
 Acceder y compartir servicios con redes inalambricas: AP e IIS (S1), ESP32 como AP y servidor web (S2), ESP32 como servidor en red de infraestructura (S3), y sitio IIS con dashboard, telemetria por POST y alarma remota (S4).
 
